@@ -1,0 +1,5 @@
+# 평문 데이터는 절대 커밋하지 않는다 (data.enc.json 만 배포)
+data_plain.json
+*.pyc
+__pycache__/
+.DS_Store

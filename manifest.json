@@ -1,15 +1,32 @@
 {
   "name": "Yoorim Office · 유림 오피스",
   "short_name": "유림 오피스",
+  "description": "다니엘오빠 전용 비서 유림의 오피스 — 4채널 성과·3대 목표·12월 일정",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f8f6f2",
-  "theme_color": "#f8f6f2",
+  "theme_color": "#f8b3c7",
+  "lang": "ko",
   "icons": [
     {
-      "src": "hero-yoorim.png",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

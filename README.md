@@ -1,7 +1,28 @@
 # 유림 오피스 · Yoorim Office
 
-다니엘 님의 채널·3대 목표·일정을 한 화면에서 보는 모바일 대시보드(PWA).
-`data.json`만 고치면 화면이 갱신됩니다.
+다니엘 님의 채널·3대 목표·12월 일정을 한 화면에서 보는 모바일 대시보드(PWA).
 
 - 라이브: https://dael290.github.io/yoorim-office/
 - 홈 화면 추가: Safari 공유 → 홈 화면에 추가 / Chrome → 앱 설치
+
+## 잠금 (PIN 6자리)
+
+접속하면 연분홍 `ㄴ` 잠금 화면이 먼저 뜨고, PIN `970722`를 넣으면 화면이 열립니다.
+한 번 열면 이 기기(localStorage)에 기억해서 다음부터는 바로 열리고, 상단 `🔒` 버튼을 누르면 다시 잠깁니다.
+
+## 데이터 갱신
+
+평문은 저장소에 올리지 않습니다.
+
+1. `data_plain.json` 수정 (`.gitignore`에 등록됨 — 커밋 금지)
+2. `python3 encrypt.py` → `data.enc.json` 재생성 (PBKDF2-HMAC-SHA256 10만 회 → AES-GCM-256)
+3. `data.enc.json` 만 커밋·푸시
+
+복호화는 브라우저 Web Crypto API(`crypto.subtle`)가 PIN으로 수행합니다.
+
+## 파일
+
+- `index.html` — 잠금 화면 + 대시보드
+- `data.enc.json` — 암호화된 데이터 (`{salt, iv, ct}`)
+- `encrypt.py` — 암호화 도구 (`--decrypt`로 검증)
+- `sw.js` / `manifest.json` / `icon-512.png` — PWA 오프라인·아이콘
