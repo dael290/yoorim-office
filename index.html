@@ -524,16 +524,16 @@
           </linearGradient>
         </defs>
         <g fill="url(#nGrad)">
-          <rect x="34" y="20" width="48" height="120" rx="24" />
-          <rect x="34" y="92" width="92" height="48" rx="24" />
+          <rect x="34" y="16" width="46" height="128" rx="23" />
+          <rect x="34" y="84" width="94" height="60" rx="30" />
         </g>
-        <circle cx="47" cy="62" r="5.6" fill="#3a2630" />
-        <circle cx="71" cy="62" r="5.6" fill="#3a2630" />
-        <circle cx="48.6" cy="60.4" r="1.9" fill="#fff" />
-        <circle cx="72.6" cy="60.4" r="1.9" fill="#fff" />
-        <path d="M50 76 Q58 85 66 76" stroke="#3a2630" stroke-width="4" fill="none" stroke-linecap="round" />
-        <circle cx="38" cy="74" r="6" fill="#f2608f" opacity="0.45" />
-        <circle cx="80" cy="74" r="6" fill="#f2608f" opacity="0.45" />
+        <circle cx="48" cy="58" r="5.8" fill="#3a2630" />
+        <circle cx="70" cy="58" r="5.8" fill="#3a2630" />
+        <circle cx="49.7" cy="56.2" r="2" fill="#fff" />
+        <circle cx="71.7" cy="56.2" r="2" fill="#fff" />
+        <path d="M50 72 Q59 81 68 72" stroke="#3a2630" stroke-width="4.2" fill="none" stroke-linecap="round" />
+        <circle cx="40" cy="69" r="6" fill="#f2608f" opacity="0.45" />
+        <circle cx="78" cy="69" r="6" fill="#f2608f" opacity="0.45" />
       </svg>
       <h1 class="lock-title">유림 오피스</h1>
       <p class="lock-sub">다니엘오빠 전용 · 비밀번호 6자리</p>
@@ -748,7 +748,9 @@
     /* ── 렌더 ────────────────────────────────── */
     function renderApp() {
       const D = DATA;
-      document.getElementById('live-date').textContent = (D.updated_at || '').slice(0, 5).replace('-', '.') || '11.30';
+      const iso = D.updated_at || '';
+      const md = iso.slice(5, 10).replace('-', '.');
+      document.getElementById('live-date').textContent = md || '11.30';
       document.getElementById('speech-text').innerHTML = D.speech || '';
       document.getElementById('updated-at').textContent = D.updated_at || '';
 

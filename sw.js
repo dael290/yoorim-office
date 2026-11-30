@@ -1,5 +1,5 @@
 /* 유림 오피스 서비스워커 — 앱 껍질 오프라인 캐시 */
-const CACHE = 'yoorim-office-v3';
+const CACHE = 'yoorim-office-v4';
 const SHELL = [
   './',
   './index.html',
@@ -34,17 +34,21 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   const isDoc = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
+  const isData = url.pathname.endsWith('data.enc.json');
 
-  if (isDoc) {
-    // 문서는 네트워크 우선(업데이트 즉시 반영) → 오프라인이면 캐시
+  if (isDoc || isData) {
+    // 문서·암호화 데이터는 네트워크 우선(갱신 즉시 반영) → 오프라인이면 캐시
+    const key = isData ? './data.enc.json' : './index.html';
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+        .catch(() => caches.match(key).then((hit) => hit || caches.match('./index.html')))
     );
     return;
   }
