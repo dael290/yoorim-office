@@ -10,6 +10,7 @@ data_plain.json 은 .gitignore 로 제외되어 GitHub 에 올라가지 않는�
 """
 import argparse
 import base64
+import datetime
 import hashlib
 import json
 import os
@@ -46,7 +47,7 @@ def encrypt(password: str = PASSWORD) -> dict:
         "kdf": "PBKDF2-HMAC-SHA256",
         "iterations": ITERATIONS,
         "cipher": "AES-GCM-256",
-        "updated_at": "2026-11-30T23:35:00+07:00",
+        "updated_at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).isoformat(timespec="seconds"),
         "salt": base64.b64encode(salt).decode(),
         "iv": base64.b64encode(iv).decode(),
         "ct": base64.b64encode(ct).decode(),
