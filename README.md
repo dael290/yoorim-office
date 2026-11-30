@@ -1,6 +1,9 @@
 # 유림 오피스 · Yoorim Office
 
-다니엘 님의 채널·3대 목표·12월 일정을 한 화면에서 보는 모바일 대시보드(PWA).
+다니엘 님의 채널·3대 목표·12월 일정·연구 메모를 한 화면에서 보는 모바일 대시보드(PWA).
+하단 탭은 **🏠 홈 · 📅 일정 · ✅ 체크 · 📚 연구** 4개.
+
+- 📚 연구 탭 = `studies` 배열(채널별 `learned` 공부한 것 / `apply` 적용할 것) + `study_meta`(기준일·부제)
 
 - 라이브: https://dael290.github.io/yoorim-office/
 - 홈 화면 추가: Safari 공유 → 홈 화면에 추가 / Chrome → 앱 설치
@@ -22,7 +25,7 @@
 
 ## 파일
 
-- `index.html` — 잠금 화면 + 대시보드
+- `index.html` — 잠금 화면 + 대시보드(홈·일정·체크·연구 4탭)
 - `data.enc.json` — 암호화된 데이터 (`{salt, iv, ct}`)
 - `encrypt.py` — 암호화 도구 (`--decrypt`로 검증)
 - `sw.js` / `manifest.json` / `icon-512.png` — PWA 오프라인·아이콘
