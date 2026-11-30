@@ -1,0 +1,92 @@
+{
+  "updated_date": "11.30",
+  "updated_at": "2026-11-30 23:00 ICT",
+  "speech": "오늘 <strong>블로그 39호·클립 18호</strong> 발행했고,<br><strong>1분도파민 쇼츠 7편</strong> 작업 중이야!",
+  "kpis": [
+    { "value": "4채널", "label": "가동", "color": "#2f7a4d" },
+    { "value": "3건+", "label": "오늘 발행", "color": "#1f2937" },
+    { "value": "1위", "label": "37호 검색", "color": "#d97706" },
+    { "value": "39편", "label": "블로그 공개", "color": "#e11d74" }
+  ],
+  "channels": [
+    {
+      "id": "blog",
+      "icon": "📝",
+      "name": "네이버 블로그",
+      "badge": "발행 39",
+      "theme": "green",
+      "summary": "공개 39편 · 색인 18건 · 어제 42회 / 오늘 실시간 74회",
+      "highlight": "37호 '12월부터 달라지는 제도' 네이버 검색 1위 달성!",
+      "link": "https://blog.naver.com/k0102506",
+      "items": [
+        { "title": "39호 · 12/1 마감 장려금 313만·청년기본소득", "meta": "11.30 발행 · 1시간 20분 만에 색인" },
+        { "title": "38호 · 12월 올영세일 총정리", "meta": "11.29 발행 · 색인 완료" },
+        { "title": "37호 · 12월 1일부터 달라지는 제도", "meta": "11.28 발행 · 네이버 검색 1위" },
+        { "title": "36호 · 12월 성수 팝업 7곳", "meta": "11.27 발행 · 오늘 58회 유입" }
+      ]
+    },
+    {
+      "id": "clip",
+      "icon": "🎬",
+      "name": "네이버 클립",
+      "badge": "18편",
+      "theme": "blue",
+      "summary": "공개 18편 · 7일 조회 903회 (통합검색 95.2%)",
+      "highlight": "올영세일 v4 클립 148뷰로 1위 질주 중",
+      "link": "https://m.blog.naver.com/clip/buicheatkey",
+      "items": [
+        { "title": "18호 · 12/1 마감 장려금 313만원 D-1", "meta": "11.30 공개 · 39호 블로그 연계" },
+        { "title": "17호 · 12월 1일 달라지는 제도", "meta": "11.28 공개 · v4 포맷" },
+        { "title": "16호 · 12월 올영세일 v4", "meta": "11.28 공개 · 148뷰" },
+        { "title": "15호 · 12월 성수 팝업 7곳 v4", "meta": "11.28 공개 · v4 포맷" }
+      ]
+    },
+    {
+      "id": "youtube",
+      "icon": "⚡",
+      "name": "1분도파민 (유튜브)",
+      "badge": "0원 엔진",
+      "theme": "pink",
+      "summary": "GTA 6 226뷰 · 오로라/화성/DART + 신규 4편 오디오 개선 재업로드 중",
+      "highlight": "0원 edge-tts 1.2배속 + 자체 합성 BGM 파이프라인",
+      "link": "https://www.youtube.com/@30sbrain_official/shorts",
+      "items": [
+        { "title": "13년 기다린 GTA 6, 하루 만에 5조 원 번 이유", "meta": "11.30 공개 · 226뷰" },
+        { "title": "오로라·화성 헬리콥터·DART (오디오 개선)", "meta": "재렌더·재업로드 진행 중" },
+        { "title": "JWST·태양·로켓·지구 대자연 4편", "meta": "신규 0원 제작·업로드 진행 중" }
+      ]
+    },
+    {
+      "id": "threads",
+      "icon": "🧵",
+      "name": "스레드 · 수익화",
+      "badge": "대기 2",
+      "theme": "amber",
+      "summary": "스레드 @ingankim.eyo · @toss.eyo / 제휴 승인 대기",
+      "highlight": "쿠팡 파트너스 재검토 중",
+      "link": "https://www.threads.net/@ingankim.eyo",
+      "items": [
+        { "title": "쿠팡 파트너스", "meta": "최종 승인 결과 메일 대기 중" },
+        { "title": "네이버 애드포스트", "meta": "미디어 등록 신청 결정 대기 (검수 최대 5일)" }
+      ]
+    }
+  ],
+  "schedules": [
+    { "date": "12/01 (화)", "title": "✈️ 12월 루틴 재가동", "desc": "귀국 후 브리핑·발행 루틴 정상화" },
+    { "date": "12/02 (수) 09:00", "title": "🎯 12월 콘텐츠 파이프라인 점검", "desc": "자동 점검 예약됨" },
+    { "date": "12/04 (금) 19:00", "title": "📊 채널 주간 성과 점검", "desc": "블로그·클립·쇼츠 지표 정리" },
+    { "date": "12/08 ~ 12/10", "title": "🍊 제주 소재 촬영 (체크인 오픈 알림 대기)", "desc": "여행 콘텐츠 소재 수집 예정" }
+  ],
+  "routines": [
+    { "time": "05:00", "name": "☀️ 아침 브리핑 + 선점형 뉴스 레이더" },
+    { "time": "09:00", "name": "🔍 블로그 색인·조회수 회복 감시" },
+    { "time": "19:00", "name": "🌙 퇴근길 3대 목표·식단 브리핑" },
+    { "time": "21:30", "name": "📚 매일 파워블로거·쇼츠·AI 수익 연구" }
+  ],
+  "checklist": [
+    { "done": false, "title": "네이버 애드포스트 미디어 등록 신청 여부 결정", "sub": "37호 검색 1위·색인 18건 타이밍" },
+    { "done": false, "title": "쿠팡 파트너스 최종 승인 메일 확인", "sub": "수정 재신청 완료" },
+    { "done": false, "title": "12월 발행 캘린더 확정", "sub": "하루 1편 초고퀄 원칙" },
+    { "done": true, "title": "11/30 블로그 39호 & 클립 18호 공개 발행", "sub": "1시간 20분 만에 색인 완료" }
+  ]
+}

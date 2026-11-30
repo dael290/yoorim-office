@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f6f2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Yoorim Office · 유림 오피스</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="hero-yoorim.png" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1c1e21;
+      --muted: #6b7280;
+      --pink: #f48fb1;
+      --pink-deep: #d81b60;
+      --border: rgba(0, 0, 0, 0.06);
+      --shadow: 0 6px 20px rgba(24, 24, 27, 0.05);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f9b4c7, #f07ea4);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(240, 126, 164, 0.35);
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+    }
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      background: #efe6dc;
+    }
+    .hero img {
+      width: 100%;
+      height: 196px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .speech {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      max-width: 62%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 9px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .speech-name {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+    .mini-n {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      background: #f48fb1;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .speech strong { color: #d81b60; }
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 11px 6px;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    /* Channel Grid */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .ch-card {
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 166px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .theme-pink { background: linear-gradient(180deg, #fff4f8 0%, #ffffff 100%); }
+    .theme-blue { background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); }
+    .theme-green { background: linear-gradient(180deg, #effaf3 0%, #ffffff 100%); }
+    .theme-amber { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
+    .ch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .ch-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ch-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+    .ch-body {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #374151;
+      margin-bottom: 10px;
+      flex: 1;
+    }
+    .ch-hi {
+      font-weight: 700;
+      color: #111827;
+      margin-top: 5px;
+      font-size: 11.5px;
+    }
+    .ch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: none;
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-pink .ch-btn { background: #b8326a; }
+    .theme-blue .ch-btn { background: #3b6ea5; }
+    .theme-green .ch-btn { background: #2e6b4e; }
+    .theme-amber .ch-btn { background: #a16207; }
+
+    /* Sub-pages (Schedule & Check) */
+    .section-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 15px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .row-item {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .row-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .row-top { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .row-sub { font-size: 12px; color: var(--muted); }
+    .goal-bar-bg {
+      height: 8px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .goal-bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Bottom Tab Bar */
+    .tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 5px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fdf2f8;
+      color: #be185d;
+    }
+    .tab-ico { font-size: 18px; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 26px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      border: none;
+      background: #f3f4f6;
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ext-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 14px;
+      background: #1c1e21;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="avatar-badge">ㄴ</div>
+        <div class="brand-title">Yoorim Office</div>
+      </div>
+      <div class="live-pill"><span class="live-dot"></span>LIVE · <span id="live-date">11.30</span></div>
+    </div>
+
+    <div id="tab-home">
+      <div class="hero">
+        <img src="hero-yoorim.png" alt="Yoorim Office" />
+        <div class="speech">
+          <div class="speech-name"><span class="mini-n">ㄴ</span> 유림</div>
+          <div id="speech-text">불러오는 중...</div>
+        </div>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="channel-grid" id="channel-grid"></div>
+    </div>
+
+    <div id="tab-schedule" class="hidden">
+      <div class="section-card">
+        <h3 class="section-title">✈️ 12월 주요 일정</h3>
+        <div id="schedule-list"></div>
+      </div>
+      <div class="section-card">
+        <h3 class="section-title">⏰ 유림 자동화 루틴</h3>
+        <div id="routine-list"></div>
+      </div>
+    </div>
+
+    <div id="tab-check" class="hidden">
+      <div class="section-card">
+        <h3 class="section-title">✅ 크리에이터 체크리스트</h3>
+        <div id="check-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <button class="tab-btn active" onclick="switchTab('home', this)"><span class="tab-ico">🏠</span>홈</button>
+    <button class="tab-btn" onclick="switchTab('schedule', this)"><span class="tab-ico">📅</span>일정</button>
+    <button class="tab-btn" onclick="switchTab('check', this)"><span class="tab-ico">✅</span>체크</button>
+  </div>
+
+  <div class="modal-bg" id="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modal-title" style="font-size:16px"></strong>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    let DATA = null;
+    async function init() {
+      const res = await fetch('data.json?t=' + Date.now());
+      DATA = await res.json();
+      document.getElementById('live-date').textContent = DATA.updated_date;
+      document.getElementById('speech-text').innerHTML = DATA.speech;
+
+      document.getElementById('kpi-grid').innerHTML = (DATA.kpis || []).map(k => `
+        <div class="kpi">
+          <div class="kpi-val" style="color:${k.color}">${k.value}</div>
+          <div class="kpi-lbl">${k.label}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('channel-grid').innerHTML = (DATA.channels || []).map(c => `
+        <div class="ch-card theme-${c.theme}">
+          <div>
+            <div class="ch-head">
+              <div class="ch-title">${c.icon} ${c.name}</div>
+              <span class="ch-badge">${c.badge}</span>
+            </div>
+            <div class="ch-body">
+              <div>${c.summary}</div>
+              <div class="ch-hi">${c.highlight}</div>
+            </div>
+          </div>
+          <button class="ch-btn" onclick="openChannel('${c.id}')">
+            <span>상세 보기</span><span>→</span>
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('schedule-list').innerHTML = (DATA.schedules || []).map(s => `
+        <div class="row-item">
+          <div class="row-top">${s.title}</div>
+          <div class="row-sub">${s.date} · ${s.desc}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('routine-list').innerHTML = (DATA.routines || []).map(r => `
+        <div class="row-item" style="display:flex;justify-content:space-between;align-items:center">
+          <span class="row-top" style="margin:0">${r.name}</span>
+          <span class="ch-badge">${r.time}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('check-list').innerHTML = (DATA.checklist || []).map(ch => `
+        <div class="row-item">
+          <div class="row-top">${ch.done ? '☑️' : '⬜'} ${ch.title}</div>
+          <div class="row-sub">${ch.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function openChannel(id) {
+      const c = DATA.channels.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('modal-title').textContent = c.icon + ' ' + c.name;
+      document.getElementById('modal-body').innerHTML =
+        c.items.map(i => `
+          <div class="row-item">
+            <div class="row-top">${i.title}</div>
+            <div class="row-sub">${i.meta}</div>
+          </div>
+        `).join('') +
+        (c.link ? `<a class="ext-link" href="${c.link}" target="_blank">채널 바로 열기 ↗</a>` : '');
+      document.getElementById('modal-bg').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-bg').classList.remove('open');
+    }
+
+    function switchTab(name, btn) {
+      ['home', 'schedule', 'check'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    init();
+  </script>
+</body>
+</html>
