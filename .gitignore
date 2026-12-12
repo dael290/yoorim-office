@@ -4,3 +4,5 @@ data.json
 *.pyc
 __pycache__/
 .DS_Store
+.agent_token
+.tmpchunks/

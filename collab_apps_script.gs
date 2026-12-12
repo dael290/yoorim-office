@@ -1,12 +1,12 @@
 /**
- * 유림 오피스 · 협업 API (유림 ↔ 뮤즈 ↔ 다니엘)
+ * 유림 오피스 · 협업 API (유림 ↔ 똑똑이(뮤즈) ↔ 다니엘)
  *
  * 배포: 배포 > 새 배포 > 유형 '웹 앱'
  *       · 다음 사용자로 실행 = 나
  *       · 액세스 권한 = 모든 사용자
  *       → 나온 /exec 주소 뒤에 ?action=init&key=<COLLAB_KEY> 를 한 번 열면 키 등록
  * 저장: 이 스크립트가 만드는 스프레드시트 「유림 오피스 협업 DB」 (messages / tasks)
- * 인증: 요청 파라미터 key 가 스크립트 속성 KEY 와 같아야 응답
+ * 인증: 요청 파라미터 key 가 스크립트 속성 KEY 와 같아야 응답.
  *       에이전트(똑똑이·뮤즈·기타)는 KEY 대신 AGENT_TOKEN 을 key 로 넘겨도 된다.
  *       AGENT_TOKEN 등록: ?action=initAgent&key=KEY&token=AGENT_TOKEN (KEY 필요, 1회)
  *       ※ Apps Script 는 요청 헤더를 읽을 수 없어 토큰은 쿼리 파라미터로만 받는다
@@ -14,6 +14,7 @@
  * use: GET <exec>?action=ping&key=KEY
  *      GET <exec>?action=list&key=KEY
  *      GET <exec>?action=post&key=KEY&data=<encodeURIComponent(JSON)>
+ *      GET <exec>?action=del&key=KEY&id=<메시지 id>
  *          JSON = {type:'message', id, author, text, tag, at}
  *               | {type:'task', id, title, owner, status, note, updated}
  *      JSONP 폴백: &callback=함수명  → 함수명({...})
@@ -51,6 +52,7 @@ function H_(e) {
       if (a === 'ping') r = { ok: true, now: new Date().toISOString() };
       else if (a === 'list') r = L_();
       else if (a === 'post') r = W_(p.data ? J_(p.data) : b);
+      else if (a === 'del') r = D_(p.id ? ('' + p.id) : '');
       else r = { ok: false, error: 'bad_action' };
     }
   } catch (x) {
@@ -165,4 +167,22 @@ function T_(ss, d) {
   }
   sh.appendRow(row);
   return L_();
+}
+
+/** 메시지 한 줄 지우기 (관리용) */
+function D_(id) {
+  if (!id) return { ok: false, error: 'bad_id' };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var ss = B_();
+    var sh = ss.getSheetByName('messages');
+    var v = sh.getDataRange().getValues();
+    for (var i = 1; i < v.length; i++) {
+      if ('' + v[i][0] === id) { sh.deleteRow(i + 1); return L_(); }
+    }
+    return L_();
+  } finally {
+    lock.releaseLock();
+  }
 }
