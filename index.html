@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f2eee7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>유림 · 뮤즈 AI 오피스</title>
+  <title>유림 · 똑똑이 AI 오피스</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
@@ -126,7 +126,7 @@
     .rail-no { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 800; color: #a89b83; letter-spacing: .02em; }
     .rail-no span { font-size: 11px; }
     .rail-name { font-size: 10.5px; font-weight: 800; line-height: 1.28; margin-top: 1px; color: #2c2822; }
-    .rail-thumb { margin-top: 5px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .rail-thumb { margin-top: 4px; height: 54px; display: flex; align-items: center; justify-content: center; }
     .rail-thumb svg { width: 100%; height: 100%; }
     .rail-card.on {
       border-color: #e0c193; background: #fff9ee;
@@ -488,7 +488,7 @@
         <circle cx="40" cy="69" r="6" fill="#f2608f" opacity="0.45" />
         <circle cx="78" cy="69" r="6" fill="#f2608f" opacity="0.45" />
       </svg>
-      <h1 class="lock-title">유림 · 뮤즈 AI 오피스</h1>
+      <h1 class="lock-title">유림 · 똑똑이 AI 오피스</h1>
       <p class="lock-sub">다니엘오빠 전용 · 비밀번호 6자리</p>
 
       <div class="dots" id="dots">
@@ -527,7 +527,7 @@
     <header class="header-bar">
       <div class="hb-brand">
         <div class="hb-ico" aria-hidden="true">🏢</div>
-        <div class="hb-title" id="office-title">유림 · 뮤즈 AI 오피스</div>
+        <div class="hb-title" id="office-title">유림 · 똑똑이 AI 오피스</div>
       </div>
       <div class="hb-right">
         <span class="hb-pill"><i></i><span id="office-pill">5층 풀가동</span></span>
@@ -907,7 +907,7 @@
     function renderApp() {
       const D = DATA;
       const OFF = D.office || {};
-      document.getElementById('office-title').textContent = OFF.title || '유림 · 뮤즈 AI 오피스';
+      document.getElementById('office-title').textContent = OFF.title || '유림 · 똑똑이 AI 오피스';
       document.getElementById('office-pill').textContent = OFF.pill || '5층 풀가동';
       document.getElementById('updated-at').textContent = D.updated_at || '';
 
@@ -984,7 +984,7 @@
             <div class="live-bar"><i style="width:${f.live.pct || 40}%"></i></div>
             <div class="live-foot">${f.live.eta || ''}</div>
           </div>` : '';
-        return `<section class="floor" data-floor="${f.no}" hidden>
+        return `<section class="floor" data-floor="${f.no}">
           <div class="floor-eyebrow">YOORIM · MUSE · AI OFFICE</div>
           <div class="floor-head">
             <h2 class="floor-title">${f.no} ${f.name}</h2>
@@ -1180,7 +1180,7 @@
   </script>
 
   <script>
-    /* ══════════ 🤝 4F 협업실 (유림 ↔ 뮤즈 ↔ 다니엘) ══════════ */
+    /* ══════════ 🤝 4F 협업실 (유림 ↔ 똑똑이(뮤즈) ↔ 다니엘) ══════════ */
     const CO_LOCAL = 'yoorim_collab_v1';
     const CO_AUTHORS = { '유림': 'yoorim', '똑똑이(뮤즈)': 'muse', '똑똑이': 'muse', '뮤즈': 'muse', '다니엘': 'daniel' };
     const CO_MUSE = '똑똑이(뮤즈)';
@@ -1215,7 +1215,7 @@
             <span class="sync-at" id="collab-sync-at"></span>
             <button class="mini-btn" onclick="collabPull(false)" aria-label="서버에서 최신 대화 새로고침">🔄 새로고침</button>
           </div>
-          <div class="thread" id="collab-thread" role="log" aria-label="유림 뮤즈 다니엘 대화"></div>
+          <div class="thread" id="collab-thread" role="log" aria-label="유림 똑똑이 다니엘 대화"></div>
           <div class="author-row" role="group" aria-label="작성자 선택">
             <button class="author-btn on" data-author="유림" onclick="collabSetAuthor('유림')" aria-pressed="true">유림</button>
             <button class="author-btn" data-author="똑똑이(뮤즈)" onclick="collabSetAuthor('똑똑이(뮤즈)')" aria-pressed="false">똑똑이</button>
@@ -1239,19 +1239,19 @@
         </div>
 
         <div class="card" id="collab-card-tools">
-          <div class="card-head"><h3>🤝 뮤즈 협업 도구</h3></div>
+          <div class="card-head"><h3>🤝 똑똑이 협업 도구</h3></div>
           <div class="link-row" style="margin-top:0">
-            <button class="mini-btn" onclick="collabCopyContext(this)" aria-label="똑똑이에게 줄 컨텍스트 복사">📋 뮤즈용 컨텍스트 복사</button>
-            <button class="mini-btn" onclick="collabToggleGuide()" aria-label="뮤즈 사용 안내 펼치기">📖 사용 안내</button>
+            <button class="mini-btn" onclick="collabCopyContext(this)" aria-label="똑똑이에게 줄 컨텍스트 복사">📋 똑똑이용 컨텍스트 복사</button>
+            <button class="mini-btn" onclick="collabToggleGuide()" aria-label="똑똑이 사용 안내 펼치기">📖 사용 안내</button>
             <button class="mini-btn" onclick="openCollabSettings()" aria-label="동기화 설정 열기">⚙️ API 설정</button>
           </div>
           <div class="guide-box" id="collab-guide" hidden>
-            <b>뮤즈가 여기 들어왔을 때</b>
+            <b>똑똑이(뮤즈)가 여기 들어왔을 때</b>
             <ol>
               <li>PIN <code>970722</code>를 눌러 잠금을 풀면 4F 협업실이 보여.</li>
               <li>아래 <b>메시지 입력</b> 칸에 할 말을 쓰고, 작성자를 <b>똑똑이</b>로 고른 뒤 <b>메시지 전송</b>을 눌러.</li>
               <li>할 일은 <b>＋ 할 일 추가</b>로 만들고, 카드의 <b>요청 / 진행 중 / 완료 / 오빠 승인 필요</b> 버튼으로 상태를 바꿔.</li>
-              <li>내 최신 현황이 필요하면 <b>📋 뮤즈용 컨텍스트 복사</b>를 눌러.</li>
+              <li>내 최신 현황이 필요하면 <b>📋 똑똑이용 컨텍스트 복사</b>를 눌러.</li>
             </ol>
           </div>
         </div>`;
@@ -1510,7 +1510,7 @@
     function collabContextText() {
       const D = DATA || {};
       const L = [];
-      L.push('[유림 오피스 · 뮤즈 컨텍스트] ' + new Date().toLocaleString('ko-KR'));
+      L.push('[유림 오피스 · 똑똑이 컨텍스트] ' + new Date().toLocaleString('ko-KR'));
       L.push('■ 기준 시각: ' + (D.updated_at || '') + ' (데이터 ' + (D.updated_date || '') + ')');
       L.push('■ 지금 상황: ' + String(D.speech || '').replace(/<[^>]+>/g, ''));
       L.push('■ KPI: ' + (D.kpis || []).map(k => k.label + ' ' + k.value).join(' · '));
@@ -1559,7 +1559,7 @@
       document.getElementById('modal-body').innerHTML = `
         <div class="row-item">
           <div class="row-top">현재 상태</div>
-          <div class="row-sub">${CO_CFG.api ? 'API 연결됨 · ' + collabEsc(CO_CFG.api) : '연결 안 됨 — 이 기기(localStorage)에만 저장돼. 다른 기기·뮤즈와 같이 쓰려면 아래 주소를 넣어줘.'}</div>
+          <div class="row-sub">${CO_CFG.api ? 'API 연결됨 · ' + collabEsc(CO_CFG.api) : '연결 안 됨 — 이 기기(localStorage)에만 저장돼. 다른 기기·똑똑이와 같이 쓰려면 아래 주소를 넣어줘.'}</div>
         </div>
         <label class="row-top" for="co-api" style="display:block;margin-top:10px">API 주소 (Apps Script /exec)</label>
         <input id="co-api" class="msg-input" style="margin-top:4px" placeholder="https://script.google.com/macros/s/…/exec" value="${collabEsc(CO_CFG.api)}">
@@ -1577,7 +1577,7 @@
         <div class="link-row">
           <button class="mini-btn" onclick="collabExport()">⬇︎ JSON 내보내기</button>
           <button class="mini-btn" onclick="collabImportOpen()">⬆︎ 붙여넣어 가져오기</button>
-          <button class="mini-btn" onclick="collabPasteMuse()">🪄 뮤즈 답변 붙여넣기</button>
+          <button class="mini-btn" onclick="collabPasteMuse()">🪄 똑똑이 답변 붙여넣기</button>
         </div>
         <div class="guide-box" style="margin-top:10px">
           <b>준비된 백엔드</b>: <code>projects/yoorim-office/collab_apps_script.gs</code> 를 Apps Script에 붙여넣고
@@ -1652,8 +1652,8 @@
     function collabPasteMuse() {
       const ex = document.getElementById('co-extra');
       if (!ex) return;
-      ex.innerHTML = `<textarea id="co-paste" class="msg-input" style="margin-top:10px;min-height:100px" aria-label="뮤즈 답변 붙여넣기" placeholder="뮤즈가 한 말을 그대로 붙여넣으면 줄마다 대화로 쌓여 (작성자 뮤즈)"></textarea>
-        <button class="send" onclick="collabPasteDo()">뮤즈 메시지로 저장</button>`;
+      ex.innerHTML = `<textarea id="co-paste" class="msg-input" style="margin-top:10px;min-height:100px" aria-label="똑똑이 답변 붙여넣기" placeholder="똑똑이가 한 말을 그대로 붙여넣으면 줄마다 대화로 쌓여 (작성자 똑똑이)"></textarea>
+        <button class="send" onclick="collabPasteDo()">똑똑이 메시지로 저장</button>`;
     }
     function collabPasteDo() {
       const el = document.getElementById('co-paste');
