@@ -1261,7 +1261,7 @@
       const seed = (DATA && DATA.collab) || {};
       CO_CFG = { api: seed.api || '', key: seed.key || '', room: seed.room || 'yoorim-muse', agentToken: seed.agentToken || '' };
       CO = { messages: [], tasks: [] };
-      (seed.threads || []).forEach(m => collabMergeMsg(m));
+      (seed.threads || []).forEach(m => collabMergeMsg(Object.assign({}, m, { seed: true })));
       (seed.tasks || []).forEach(t => collabMergeTask(t));
       const saved = collabLoadLocal();
       (saved.messages || []).forEach(m => collabMergeMsg(m));
@@ -1280,9 +1280,10 @@
     function collabMergeMsg(m) {
       if (!m || !m.id) return;
       const cur = CO.messages.find(x => x.id === m.id);
-      if (!cur) { CO.messages.push({ id: m.id, author: m.author || '유림', text: m.text || '', tag: m.tag || '', at: m.at || '', pending: false }); return; }
+      if (!cur) { CO.messages.push({ id: m.id, author: m.author || '유림', text: m.text || '', tag: m.tag || '', at: m.at || '', pending: false, seed: !!m.seed }); return; }
       if (cur.pending && !m.pending) { cur.pending = false; cur.at = m.at || cur.at; }
       if (!cur.text && m.text) cur.text = m.text;
+      if (m.seed) cur.seed = true;
     }
     function collabMergeTask(t) {
       if (!t || !t.id) return;
@@ -1439,8 +1440,14 @@
     }
 
     function collabApplyServer(res) {
-      (res.messages || []).forEach(m => collabMergeMsg({ id: m.id, author: m.author, text: m.text, tag: m.tag, at: m.at, pending: false }));
+      const msgs = res.messages || [];
+      msgs.forEach(m => collabMergeMsg({ id: m.id, author: m.author, text: m.text, tag: m.tag, at: m.at, pending: false }));
       (res.tasks || []).forEach(t => collabMergeTask(t));
+      /* 서버가 기준: 서버에 없는(지워진) 확정 메시지는 이 기기에서도 지운다. 씨앗·전송대기는 유지 */
+      if (res.ok && Array.isArray(res.messages)) {
+        const ids = new Set(msgs.map(m => String(m.id)));
+        CO.messages = CO.messages.filter(m => m.seed || m.pending || ids.has(String(m.id)));
+      }
     }
 
     async function collabPush(payload) {
@@ -1474,7 +1481,7 @@
           collabApplyServer(res);
           CO_SYNC_AT = res.now || new Date().toISOString();
           collabSaveLocal();
-          collabStatus('ok', '서버 연결됨 · ' + (res.count || 0) + '개');
+          collabStatus('ok', '서버 연결됨');
           collabRenderAll();
         } else {
           collabStatus('err', '키 확인 필요 · ' + ((res && res.error) || ''));
