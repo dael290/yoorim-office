@@ -43,7 +43,7 @@
       font-size: var(--fs);
       line-height: 1.55;
       word-break: keep-all;
-      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
     }
     button { font-family: inherit; }
     .app { max-width: 1080px; margin: 0 auto; padding: 10px 12px 20px; }
@@ -130,6 +130,8 @@
     .kpi { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; }
     .kpi-val { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .kpi-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    /* 4F 협업실은 지표 행을 접어 첫 화면을 단순하게(모바일·데스크톱 공통) */
+    body.floor-4f .kpi-row { display: none; }
 
     /* ── 레이아웃 ── */
     .office { display: block; margin-top: 8px; }
@@ -741,6 +743,12 @@
       try { renderApp(); } catch (err) { console.error('render', err); }
       document.body.classList.add('unlocked');
       setMsg('', true);
+      if (typeof chatFit === 'function') {
+        setTimeout(() => {
+          chatFit(SEL_FLOOR === '4F');
+          if (SEL_FLOOR === '4F' && typeof chatJumpToBottom === 'function') chatJumpToBottom();
+        }, 120);
+      }
       busy = false;
     }
 
@@ -1153,7 +1161,19 @@
         try { history.replaceState(null, '', '#floor=' + no); } catch (e) {}
       }
       if (typeof collabPollToggle === 'function') collabPollToggle(no === '4F');
-      if (no === '4F' && typeof chatMarkSeen === 'function') setTimeout(chatMarkSeen, 1200);
+      if (no === '4F') {
+        /* 채팅 카드를 화면 높이에 맞추고 맨 아래 최신 글로 이동 */
+        const settle = () => {
+          if (typeof chatFit === 'function') chatFit(true);
+          if (typeof chatJumpToBottom === 'function') chatJumpToBottom();
+        };
+        requestAnimationFrame(settle);
+        setTimeout(settle, 160);
+        if (typeof chatMarkSeen === 'function') setTimeout(chatMarkSeen, 1200);
+      } else {
+        if (typeof chatFit === 'function') chatFit(false);
+        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     }
 
     function goTab(name) {
@@ -1252,6 +1272,7 @@
     let CO_SYNC_AT = '';
     let CO_COLLAPSED = new Set();
     let CO_NEWCOUNT = 0;
+    let CO_AT_BOTTOM = true;
 
     function collabEsc(s) { return esc(s); }
     function authorKey(a) { return AUTHORS[a] || 'yoorim'; }
@@ -1377,13 +1398,22 @@
       if (CO_CFG.api) collabPull(true);
       const ta = document.getElementById('collab-input');
       if (ta) {
-        ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; });
+        ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; if (typeof chatFit === 'function') chatFit(false); });
       }
       const box = document.getElementById('collab-thread');
       if (box) {
         box.addEventListener('scroll', () => {
           const near = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+          CO_AT_BOTTOM = near;
           if (near) { CO_NEWCOUNT = 0; renderNewBtn(); }
+        });
+      }
+      if (!window.__chatFitBound) {
+        window.__chatFitBound = true;
+        let t = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(t);
+          t = setTimeout(() => { if (typeof chatFit === 'function') chatFit(false); }, 150);
         });
       }
     }
@@ -1437,6 +1467,46 @@
       if (u) u.hidden = true;
     }
 
+    /* ── 4F 채팅: 화면 높이에 맞춰 입력창까지 한 화면에, 항상 최신 글로 ── */
+    function chatFit(movePage) {
+      const box = document.getElementById('collab-thread');
+      if (!box) return;
+      const on4F = document.body.classList.contains('floor-4f') && document.body.classList.contains('unlocked');
+      if (!on4F) {
+        box.style.height = ''; box.style.minHeight = ''; box.style.maxHeight = '';
+        return;
+      }
+      const card = box.closest('.card');
+      if (!card) return;
+      const head = card.querySelector('.chat-head');
+      const compose = card.querySelector('.chat-compose');
+      const tabbar = document.querySelector('.tabbar');
+      const strip = document.querySelector('.cmd-strip');
+      const tabH = tabbar ? tabbar.offsetHeight : 0;
+      const stripH = strip ? strip.offsetHeight : 0;
+      const chrome = (head ? head.offsetHeight : 0) + (compose ? compose.offsetHeight : 0);
+      const avail = window.innerHeight - stripH - 10 - tabH - 16 - chrome;
+      const h = Math.max(220, Math.min(avail, 600));
+      box.style.minHeight = '0';
+      box.style.maxHeight = 'none';
+      box.style.height = Math.round(h) + 'px';
+      if (movePage) {
+        /* 채팅 카드 머리를 요약 스트립 바로 아래로 — 탭 바가 입력창을 덮지 않게 */
+        const cardTop = card.getBoundingClientRect().top + window.scrollY;
+        const target = Math.max(0, Math.round(cardTop - stripH - 10));
+        if (Math.abs(window.scrollY - target) > 2) window.scrollTo({ top: target, behavior: 'auto' });
+      }
+    }
+
+    function chatJumpToBottom() {
+      const box = document.getElementById('collab-thread');
+      if (!box) return;
+      CO_AT_BOTTOM = true;
+      box.scrollTop = box.scrollHeight;
+      CO_NEWCOUNT = 0;
+      renderNewBtn();
+    }
+
     function renderNewBtn() {
       const old = document.getElementById('chat-newbtn');
       if (CO_NEWCOUNT > 0) {
@@ -1446,9 +1516,7 @@
         b.className = 'new-msg';
         b.textContent = '새 메시지 ' + CO_NEWCOUNT + '개 보기 ↓';
         b.onclick = () => {
-          const box = document.getElementById('collab-thread');
-          if (box) box.scrollTop = box.scrollHeight;
-          CO_NEWCOUNT = 0; renderNewBtn();
+          chatJumpToBottom();
         };
         const card = document.getElementById('collab-thread');
         if (card) card.appendChild(b);
@@ -1460,7 +1528,9 @@
     function collabRenderThread() {
       const box = document.getElementById('collab-thread');
       if (!box) return;
-      const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+      const nearBottom = CO_AT_BOTTOM || box.clientHeight === 0 ||
+        (box.scrollHeight - box.scrollTop - box.clientHeight < 80);
+      const prevTop = box.scrollTop;
       const msgs = sortedMessages();
       const seen = lastSeen();
       let unread = 0;
@@ -1518,9 +1588,11 @@
 
       if (nearBottom) {
         box.scrollTop = box.scrollHeight;
+        CO_AT_BOTTOM = true;
         CO_NEWCOUNT = 0;
         renderNewBtn();
       } else {
+        box.scrollTop = prevTop;
         CO_NEWCOUNT = unread;
         renderNewBtn();
       }
