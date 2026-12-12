@@ -1176,11 +1176,12 @@
     }
 
     function startClock() {
+      const el = document.getElementById('live-date');
+      if (!el) return;
       const paint = () => {
         const d = new Date();
         const p = n => String(n).padStart(2, '0');
-        document.getElementById('live-date').textContent =
-          p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+        el.textContent = p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
       };
       paint();
       setInterval(paint, 30000);
