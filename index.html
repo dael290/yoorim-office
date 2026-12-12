@@ -952,6 +952,8 @@
 
       renderStudies();
       if (typeof collabInit === 'function') collabInit();
+      const fm = (location.hash || '').match(/#floor=([1-5]F)/);
+      if (fm && FLOORS.some(f => f.no === fm[1])) SEL_FLOOR = fm[1];
       selectFloor(SEL_FLOOR);
       startClock();
     }
