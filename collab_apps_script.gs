@@ -6,7 +6,10 @@
  *       · 액세스 권한 = 모든 사용자
  *       → 나온 /exec 주소 뒤에 ?action=init&key=<COLLAB_KEY> 를 한 번 열면 키 등록
  * 저장: 이 스크립트가 만드는 스프레드시트 「유림 오피스 협업 DB」 (messages / tasks)
- * 인증: 스크립트 속성 KEY 와 요청 파라미터 key 가 같아야 응답
+ * 인증: 요청 파라미터 key 가 스크립트 속성 KEY 와 같아야 응답
+ *       에이전트(똑똑이·뮤즈·기타)는 KEY 대신 AGENT_TOKEN 을 key 로 넘겨도 된다.
+ *       AGENT_TOKEN 등록: ?action=initAgent&key=KEY&token=AGENT_TOKEN (KEY 필요, 1회)
+ *       ※ Apps Script 는 요청 헤더를 읽을 수 없어 토큰은 쿼리 파라미터로만 받는다
  *
  * use: GET <exec>?action=ping&key=KEY
  *      GET <exec>?action=list&key=KEY
@@ -29,13 +32,19 @@ function H_(e) {
   }
   var P = PropertiesService.getScriptProperties();
   var sk = P.getProperty('KEY');
+  var ag = P.getProperty('AGENT_TOKEN');
   var k = p.key || (b && b.key) || '';
+  var okKey = !!k && (k === sk || (!!ag && k === ag));
   var r;
   try {
     if (!sk && p.action === 'init') {
       if (!k || k.length < 12) r = { ok: false, error: 'key_too_short' };
       else { P.setProperty('KEY', k); r = { ok: true, init: true }; }
-    } else if (!sk || k !== sk) {
+    } else if (p.action === 'initAgent') {
+      if (k !== sk) r = { ok: false, error: 'bad_key' };
+      else if (!p.token || ('' + p.token).length < 16) r = { ok: false, error: 'token_too_short' };
+      else { P.setProperty('AGENT_TOKEN', '' + p.token); r = { ok: true, agent: true }; }
+    } else if (!okKey) {
       r = { ok: false, error: 'bad_key' };
     } else {
       var a = p.action || (b && b.action) || 'list';
