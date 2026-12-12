@@ -494,9 +494,9 @@
       .hero { grid-template-columns: minmax(0, 1fr) 350px; align-items: center; padding: 16px; gap: 16px; }
       .hero-art { max-width: none; }
       .art-frame { --h: 250px; }
-      .dcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-items: start; }
-      .dcols > .card { margin-top: 9px; min-width: 0; }
-      #dcols-4F .chat-card, #dcols-4F #task-card { grid-column: 1 / -1; }
+      .dcols { column-count: 2; column-gap: 9px; display: block; }
+      .dcols > .card { display: inline-block; width: 100%; break-inside: avoid; margin: 0 0 9px; vertical-align: top; }
+      #dcols-4F { column-count: 1; }
       .chat-body { max-height: 540px; }
       .chat-compose { bottom: 0; }
       .kpi-val { font-size: 13.5px; }
@@ -811,7 +811,7 @@
       document.getElementById('updated-at').textContent = (D.updated_at || '') + ' 기준';
 
       document.getElementById('kpi-row').innerHTML = (D.kpis || []).map(k => `
-        <span class="kpi"><b class="kpi-val">${esc(k.value)}</b><span class="kpi-lbl">${esc(k.label)}</span></span>`).join('');
+        <span class="kpi"><span class="kpi-lbl">${esc(k.label)}</span><b class="kpi-val">${esc(k.value)}</b></span>`).join('');
 
       FLOORS = D.floors || [];
       renderRail();
