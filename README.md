@@ -29,3 +29,8 @@
 - `data.enc.json` — 암호화된 데이터 (`{salt, iv, ct}`)
 - `encrypt.py` — 암호화 도구 (`--decrypt`로 검증)
 - `sw.js` / `manifest.json` / `icon-512.png` — PWA 오프라인·아이콘
+
+## 🤝 4F 협업실 (유림 ↔ 똑똑이/뮤즈)
+
+5층 아이소메트릭 오피스로 개편됐고, 4층은 유림과 똑똑이(메타 뮤즈)가 대화·할 일을 나누는 방이다.
+백엔드는 `collab_apps_script.gs`(Google Apps Script + Sheets)이고 설계는 [COLLAB.md](COLLAB.md) 에 정리돼 있다.
