@@ -1482,10 +1482,14 @@
       const compose = card.querySelector('.chat-compose');
       const tabbar = document.querySelector('.tabbar');
       const strip = document.querySelector('.cmd-strip');
+      const chips = document.querySelector('.floor-chips');
       const tabH = tabbar ? tabbar.offsetHeight : 0;
       const stripH = strip ? strip.offsetHeight : 0;
+      const chipsH = (chips && getComputedStyle(chips).display !== 'none') ? chips.offsetHeight : 0;
+      /* 위쪽 고정 크롬(오늘 요약 스트립 + 모바일 층 칩) */
+      const topChrome = stripH + (chipsH ? 4 + chipsH : 0);
       const chrome = (head ? head.offsetHeight : 0) + (compose ? compose.offsetHeight : 0);
-      const avail = window.innerHeight - stripH - 10 - tabH - 16 - chrome;
+      const avail = window.innerHeight - tabH - 16 - (topChrome + 8) - chrome;
       const h = Math.max(220, Math.min(avail, 600));
       box.style.minHeight = '0';
       box.style.maxHeight = 'none';
@@ -1493,7 +1497,7 @@
       if (movePage) {
         /* 채팅 카드 머리를 요약 스트립 바로 아래로 — 탭 바가 입력창을 덮지 않게 */
         const cardTop = card.getBoundingClientRect().top + window.scrollY;
-        const target = Math.max(0, Math.round(cardTop - stripH - 10));
+        const target = Math.max(0, Math.round(cardTop - topChrome - 8));
         if (Math.abs(window.scrollY - target) > 2) window.scrollTo({ top: target, behavior: 'auto' });
       }
     }
