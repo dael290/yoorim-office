@@ -142,7 +142,7 @@
       box-shadow: var(--shadow); padding: 14px; display: grid; gap: 12px;
     }
     .eyebrow { font-size: 9px; letter-spacing: 0.22em; font-weight: 800; color: #b8aa90; }
-    .hero h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.035em; margin: 3px 0 0; line-height: 1.28; }
+    .hero h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.035em; margin: 3px 0 0; line-height: 1.28; }
     .hero h2 .ff { color: var(--gold); }
     .hero-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .status-pill {
@@ -159,7 +159,17 @@
     .live-bar { height: 4px; border-radius: 999px; background: #efe7d8; margin-top: 7px; overflow: hidden; max-width: 300px; }
     .live-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e7b071, #cd7a34); }
 
+    .hero.slim { display: block; padding: 12px 14px; }
+    .hero.slim h2 { margin-top: 0; }
     .hero-art { display: flex; justify-content: center; background: var(--surface-2); border-radius: 12px; padding: 4px; }
+    .room-info summary { font-size: 12.5px; font-weight: 800; cursor: pointer; list-style: none; color: var(--ink); }
+    .room-info summary::-webkit-details-marker { display: none; }
+    .room-info summary::after { content: " ▾"; font-size: 9px; color: var(--muted); }
+    .room-info[open] summary::after { content: " ▴"; }
+    .room-info .sum-sub { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    .rule-list { margin: 12px 0 0; padding-left: 16px; }
+    .rule-list li { font-size: 11.5px; line-height: 1.6; color: var(--ink-2); margin-bottom: 5px; }
+    .chat-body { padding-bottom: 20px; }
     .art-frame { position: relative; --h: 232px; height: var(--h); width: calc(var(--h) * var(--ar, 1.25)); flex: none; border-radius: 10px; overflow: hidden; }
     .art-frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .art-badge {
@@ -178,9 +188,9 @@
     .cast::after { content: ""; width: 1px; height: 5px; background: rgba(60, 48, 32, 0.35); }
 
     /* ── 카드 ── */
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 13px 14px; box-shadow: var(--shadow); margin-top: 9px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 15px 16px; box-shadow: var(--shadow); margin-top: 12px; }
     .card-head { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
-    .card-head h3 { font-size: 13.5px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .card-head h3 { font-size: 15px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
     .badge { margin-left: auto; font-size: 10px; font-weight: 800; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
     .link-row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
     .mini-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 9px; padding: 8px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
@@ -282,7 +292,7 @@
     .ava.muse { background: #6f6ab3; }
     .cm .ava.ph { visibility: hidden; }
     .cm.right .ava { margin-top: 0; }
-    .cm-wrap { max-width: 78%; min-width: 0; display: flex; flex-direction: column; }
+    .cm-wrap { max-width: 82%; min-width: 0; display: flex; flex-direction: column; }
     .cm.right .cm-wrap { align-items: flex-end; }
     .cm-name { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; margin: 0 2px 4px; }
     .cm-name .tag { font-size: 8.5px; font-weight: 800; color: #8d6a2c; background: #f8eed9; border-radius: 4px; padding: 1px 4px; }
@@ -294,7 +304,7 @@
     .cm-time { font-size: 9.5px; color: #9a9081; font-weight: 700; flex: none; margin-bottom: 3px; font-variant-numeric: tabular-nums; }
     .bub {
       position: relative; padding: 9px 12px; border-radius: 14px;
-      font-size: 14.5px; line-height: 1.58; color: #241f19;
+      font-size: 15px; line-height: 1.58; color: #241f19;
       white-space: pre-wrap; overflow-wrap: anywhere;
     }
     .a-yoorim .bub { background: #fff1f4; border: 1px solid #f5dde3; }
@@ -495,7 +505,7 @@
       .hero-art { max-width: none; }
       .art-frame { --h: 250px; }
       .dcols { column-count: 2; column-gap: 9px; display: block; }
-      .dcols > .card { display: inline-block; width: 100%; break-inside: avoid; margin: 0 0 9px; vertical-align: top; }
+      .dcols > .card { display: inline-block; width: 100%; break-inside: avoid; margin: 0 0 12px; vertical-align: top; }
       #dcols-4F { column-count: 1; }
       .chat-body { max-height: 540px; }
       .chat-compose { bottom: 0; }
@@ -883,6 +893,20 @@
     function heroMarkup(f) {
       const ar = (FLOOR_AR[f.no] || 1.25).toFixed(3);
       const roles = (f.rooms || '').split('|')[0].trim();
+      const live = f.live ? `<div class="live-line"><b>LIVE</b>${esc(f.live.who)} · ${esc(f.live.task)}<em>${esc(f.live.eta || '')}</em></div>
+            <div class="live-bar"><i style="width:${f.live.pct || 40}%"></i></div>` : '';
+      if (f.no === '4F') {
+        return `<div class="hero slim">
+          <div class="hero-txt">
+            <h2><span class="ff">4F</span> ${esc(f.name)}</h2>
+            <div class="hero-top">
+              <span class="status-pill"><i></i>${esc(f.status || '가동중')}</span>
+              <span class="hero-roles">${esc(roles)}</span>
+            </div>
+            ${live}
+          </div>
+        </div>`;
+      }
       return `<div class="hero">
         <div class="hero-txt">
           <div class="eyebrow">YOORIM · MUSE · AI OFFICE</div>
@@ -892,8 +916,7 @@
             <span class="hero-roles">${esc(roles)}</span>
           </div>
           <p class="hero-desc">${esc(f.desc || '')}</p>
-          ${f.live ? `<div class="live-line"><b>LIVE</b>${esc(f.live.who)} · ${esc(f.live.task)}<em>${esc(f.live.eta || '')}</em></div>
-            <div class="live-bar"><i style="width:${f.live.pct || 40}%"></i></div>` : ''}
+          ${live}
         </div>
         <div class="hero-art">
           <div class="art-frame" style="--ar:${ar}">
@@ -1216,7 +1239,7 @@
     let CO_TIMER = null;
     let CO_STATUS = { kind: 'local', text: '이 기기에만 저장' };
     let CO_SYNC_AT = '';
-    let CO_EXPANDED = new Set();
+    let CO_COLLAPSED = new Set();
     let CO_NEWCOUNT = 0;
 
     function collabEsc(s) { return esc(s); }
@@ -1247,14 +1270,17 @@
     }
 
     function collabMarkup() {
+      const f4 = (DATA.floors || []).find(f => f.no === '4F') || {};
+      const ar = (FLOOR_AR['4F'] || 1.25).toFixed(3);
+      const rules = (f4.notice && f4.notice.items || []).map(x => `<li>${x}</li>`).join('') || '<li>상태 = 요청 / 진행 중 / 완료 / 오빠 승인 필요</li>';
       return `
         <div class="card chat-card" id="chat-card">
           <div class="chat-head">
             <div class="chat-title">
               <span class="ava-stack">
-                <span style="background:#d4517c">유</span>
-                <span style="background:#5b41b8">똑</span>
-                <span style="background:#2f6fd0">다</span>
+                <span style="background:#c9657f">유</span>
+                <span style="background:#6f6ab3">똑</span>
+                <span style="background:#b3863f">다</span>
               </span>
               4F 교환일기
               <span class="unread-badge" id="chat-unread" hidden></span>
@@ -1276,7 +1302,6 @@
               <textarea id="collab-input" rows="1" aria-label="메시지 입력" placeholder="메시지를 입력해…"></textarea>
               <button class="send-fab" id="collab-send-btn" onclick="collabSend()" aria-label="메시지 전송">↑</button>
             </div>
-            <div class="compose-hint">Ctrl+Enter 전송 · 위로 올리면 새 글은 버튼으로 알려줄게</div>
           </div>
         </div>
 
@@ -1295,6 +1320,18 @@
           </div>
         </div>
 
+        <details class="card room-info">
+          <summary>🏠 4F 방 소개 · 협업 규칙 <span class="sum-sub">${esc(f4.desc || '')}</span></summary>
+          <div class="hero-art" style="margin-top:10px">
+            <div class="art-frame" style="--ar:${ar}">
+              <img src="assets/floor-4f.png" alt="4F 협업실 아이소메트릭 일러스트" width="700" height="554" loading="lazy">
+              <span class="art-badge">4F</span>
+              ${castMarkup(f4)}
+            </div>
+          </div>
+          <ol class="rule-list">${rules}</ol>
+        </details>
+
         <div class="card" id="collab-card-tools">
           <div class="card-head"><h3>🤝 똑똑이 협업 도구</h3></div>
           <div class="link-row" style="margin-top:0">
@@ -1302,9 +1339,7 @@
             <button class="mini-btn" onclick="collabToggleGuide()" aria-label="똑똑이 사용 안내 펼치기">📖 사용 안내</button>
             <button class="mini-btn" onclick="openCollabSettings()" aria-label="동기화 설정 열기">⚙️ API 설정</button>
           </div>
-          <div class="sync-row">
-            <span class="sync-at" id="collab-sync-at"></span>
-          </div>
+          <div class="sync-row"><span class="sync-at" id="collab-sync-at"></span></div>
           <div class="guide-box" id="collab-guide" hidden>
             <b>똑똑이(뮤즈)가 여기 들어왔을 때</b>
             <ol>
@@ -1314,12 +1349,7 @@
               <li>내 최신 현황이 필요하면 <b>📋 컨텍스트 복사</b>를 눌러.</li>
             </ol>
           </div>
-        </div>
-
-        <details class="rules-card">
-          <summary>📌 협업 규칙 — 똑똑이와 합의</summary>
-          <ol>${((DATA.floors || []).find(f => f.no === '4F') || {}).notice ? (((DATA.floors || []).find(f => f.no === '4F')).notice.items || []).map(x => `<li>${x}</li>`).join('') : '<li>상태 = 요청 / 진행 중 / 완료 / 오빠 승인 필요</li>'}</ol>
-        </details>`;
+        </div>`;
     }
 
     function collabInit() {
@@ -1446,8 +1476,8 @@
         }
         const first = !(lastWasMsg && lastAuthor === key);
         const pos = isDaniel ? 'right' : 'left';
-        const long = String(m.text || '').length > 220;
-        const open = CO_EXPANDED.has(m.id);
+        const long = String(m.text || '').length > 700;
+        const collapsed = CO_COLLAPSED.has(m.id);
         const tag = m.tag ? `<span class="tag">${esc(m.tag)}</span>` : '';
         const ava = isDaniel ? '' : (first
           ? `<span class="ava ${key}" aria-hidden="true">${key === 'yoorim' ? '유' : '똑'}</span>`
@@ -1458,10 +1488,10 @@
           <div class="cm-wrap">
             ${first ? `<div class="cm-name">${esc(authorName(m.author))}${tag}</div>` : (tag ? `<div class="cm-name">${tag}</div>` : '')}
             <div class="cm-body">
-              <div class="bub ${long && !open ? 'clip' : ''} ${m.pending ? 'pending' : ''}" data-mid="${esc(m.id)}">${esc(m.text)}</div>
+              <div class="bub ${long && collapsed ? 'clip' : ''} ${m.pending ? 'pending' : ''}" data-mid="${esc(m.id)}">${esc(m.text)}</div>
               <span class="cm-time">${esc(hhmm(m.at))}${m.pending ? ' · 대기' : ''}</span>
             </div>
-            ${long ? `<button class="more-btn" onclick="chatToggle('${esc(m.id)}')">${open ? '접기' : '더 보기'}</button>` : ''}
+            ${long ? `<button class="more-btn" onclick="chatToggle('${esc(m.id)}')">${collapsed ? '더 보기' : '접기'}</button>` : ''}
           </div>
         </div>`);
         lastAuthor = key; lastWasMsg = true;
@@ -1486,7 +1516,7 @@
     }
 
     function chatToggle(id) {
-      if (CO_EXPANDED.has(id)) CO_EXPANDED.delete(id); else CO_EXPANDED.add(id);
+      if (CO_COLLAPSED.has(id)) CO_COLLAPSED.delete(id); else CO_COLLAPSED.add(id);
       const box = document.getElementById('collab-thread');
       const at = box ? box.scrollTop : 0;
       collabRenderThread();
