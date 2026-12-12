@@ -1,5 +1,5 @@
 /* 유림 오피스 서비스워커 — 앱 껍질 오프라인 캐시 */
-const CACHE = 'yoorim-office-v15';
+const CACHE = 'yoorim-office-v16';
 const SHELL = [
   './',
   './index.html',
