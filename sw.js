@@ -1,5 +1,5 @@
 /* 유림 오피스 서비스워커 — 앱 껍질 오프라인 캐시 */
-const CACHE = 'yoorim-office-v17';
+const CACHE = 'yoorim-office-v18';
 const SHELL = [
   './',
   './index.html',
@@ -41,7 +41,13 @@ self.addEventListener('fetch', (event) => {
   const isDoc = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
   const isData = url.pathname.endsWith('data.enc.json');
 
-  if (isDoc || isData) {
+  if (isData) {
+    // 암호화 데이터는 항상 네트워크에서 새로 (오염된 캐시 방지)
+    event.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || Response.error())));
+    return;
+  }
+
+  if (isDoc) {
     // 문서·암호화 데이터는 네트워크 우선(갱신 즉시 반영) → 오프라인이면 캐시
     const key = isData ? './data.enc.json' : './index.html';
     event.respondWith(

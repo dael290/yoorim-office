@@ -696,23 +696,36 @@
       if (busy) return;
       busy = true;
       setMsg('여는 중...', true);
+      let data = null;
       try {
-        const data = await decryptData(PIN);
-        DATA = data;
-        localStorage.setItem(STORE_KEY, PIN);
-        renderApp();
-        document.body.classList.add('unlocked');
-        setMsg('', true);
+        data = await decryptData(PIN);
       } catch (e) {
+        /* 캐시가 오염됐을 수 있어 한 번 스스로 복구 시도 */
+        try {
+          if ('caches' in window) {
+            const ks = await caches.keys();
+            await Promise.all(ks.map(k => caches.delete(k)));
+          }
+          PAYLOAD = null;
+          data = await decryptData(PIN);
+        } catch (e2) { data = null; }
+      }
+      if (!data) {
         localStorage.removeItem(STORE_KEY);
         PIN = '';
         paintDots();
         syncPinField();
         shakeMsg('비밀번호가 틀렸어요');
         setTimeout(() => setMsg(''), 1800);
-      } finally {
         busy = false;
+        return;
       }
+      DATA = data;
+      localStorage.setItem(STORE_KEY, PIN);
+      try { renderApp(); } catch (err) { console.error('render', err); }
+      document.body.classList.add('unlocked');
+      setMsg('', true);
+      busy = false;
     }
 
     function pressKey(k) {
