@@ -192,7 +192,7 @@
       background: radial-gradient(120% 100% at 50% 12%, #fdf8ee 0%, #f2e9d6 100%);
       border: 1px solid #efe5d2; border-radius: 16px; padding: 5px; width: 100%;
     }
-    .art-frame { position: relative; height: 236px; aspect-ratio: var(--ar, 1.25); border-radius: 11px; overflow: hidden; }
+    .art-frame { position: relative; --h: 236px; height: var(--h); width: calc(var(--h) * var(--ar, 1.25)); flex: none; border-radius: 11px; overflow: hidden; }
     .art-frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .art-badge {
       position: absolute; left: 7px; top: 7px; z-index: 2;
@@ -637,7 +637,7 @@
     }
     @media (min-width: 560px) {
       .hero-art { max-width: 430px; }
-      .art-frame { height: 250px; }
+      .art-frame { --h: 250px; }
     }
     @media (min-width: 900px) {
       .app { padding: 14px 18px 22px; }
@@ -665,13 +665,11 @@
       .rail-item.on .rail-cur { display: inline-block; }
       .hero { grid-template-columns: minmax(0, 1fr) 356px; align-items: center; padding: 16px; gap: 14px; }
       .hero-art { max-width: none; }
-      .art-frame { height: 262px; }
+      .art-frame { --h: 262px; }
       .hero h2 { font-size: 24px; }
-      .dcols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
-      .dcols > .card { margin-top: 10px; }
-      .dcols > .card:nth-child(2) { margin-top: 10px; }
+      .dcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+      .dcols > .card { margin-top: 10px; min-width: 0; }
       .chat-body { max-height: 520px; }
-      .chat-compose { bottom: 0; }
       #dcols-4F .chat-card, #dcols-4F #task-card { grid-column: 1 / -1; }
       .task-status { grid-template-columns: repeat(4, 1fr); }
       .kpi-val { font-size: 17px; }
@@ -1252,11 +1250,11 @@
       const deadline = sch ? ('49호 오늘 ' + (t || '20:00') + ' 마감') : '오늘 마감 없음';
 
       el.innerHTML = `
-        <button class="cmd warn" onclick="jumpTo('approval')"><i></i>승인 필요 <b>${appr.length}</b>건</button>
+        <button class="cmd warn" onclick="jumpTo('approval')"><i></i><span>승인 필요 <b>${appr.length}</b>건</span></button>
         <span class="cmd-sep"></span>
         <button class="cmd due" onclick="jumpTo('deadline')">${esc(deadline)}</button>
         <span class="cmd-sep"></span>
-        <button class="cmd live" onclick="jumpTo('doing')"><i></i>진행 중 <b>${doing.length}</b>건</button>
+        <button class="cmd live" onclick="jumpTo('doing')"><i></i><span>진행 중 <b>${doing.length}</b>건</span></button>
         <button class="cmd-more" onclick="jumpTo('approval')">상세 →</button>`;
     }
 
