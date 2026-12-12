@@ -1,5 +1,5 @@
 /* 유림 오피스 서비스워커 — 앱 껍질 오프라인 캐시 */
-const CACHE = 'yoorim-office-v16';
+const CACHE = 'yoorim-office-v17';
 const SHELL = [
   './',
   './index.html',
@@ -8,7 +8,12 @@ const SHELL = [
   './apple-touch-icon.png',
   './hero-yoorim.png',
   './manifest.json',
-  './data.enc.json'
+  './data.enc.json',
+  './assets/floor-5f.png',
+  './assets/floor-4f.png',
+  './assets/floor-3f.png',
+  './assets/floor-2f.png',
+  './assets/floor-1f.png'
 ];
 
 self.addEventListener('install', (event) => {
