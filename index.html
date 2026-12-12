@@ -1054,7 +1054,11 @@
     }
 
     function decisionMarkup() {
-      const appr = (typeof CO !== 'undefined' ? CO.tasks : []).filter(t => t.status === '오빠 승인 필요');
+      const tasks = (typeof CO !== 'undefined' ? CO.tasks : []) || [];
+      let appr = tasks.filter(t => t.status === '오빠 승인 필요');
+      if (!appr.length) {
+        appr = tasks.filter(t => t.status !== '완료' && /^오늘/.test(dueLabel(taskDue(t)))).slice(0, 1);
+      }
       if (!appr.length) {
         return `<div class="dec-top"><span class="dot"></span>오늘의 결정</div>
           <div class="dec-empty" style="margin-top:8px"><i></i>지금 승인 기다리는 건 없어</div>`;
@@ -1066,7 +1070,7 @@
           </div>
           <div class="dec-title">${esc(taskTitle(t))}</div>
           <div class="dec-sub">${esc(t.note || '결정만 내리면 바로 진행돼. 상태 버튼으로 알려줘.')}</div>
-          <button class="dec-btn" onclick="jumpTo('approval')">4F에서 상태 바꾸기 →</button>`;
+          <button class="dec-btn" onclick="jumpTo('approval')">4F에서 상태 보기 →</button>`;
       }).join('');
     }
 
