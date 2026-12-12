@@ -448,7 +448,12 @@
     body:not(.unlocked) .app,
     body:not(.unlocked) .tabbar { display: none; }
 
-    /* ══ 반응형 (데스크톱) ══ */
+    /* ══ 반응형 ══ */
+    @media (max-width: 560px) {
+      .task-btns { grid-template-columns: repeat(2, 1fr); }
+      .hb-title { font-size: 14.5px; }
+      .hb-time { font-size: 10px; }
+    }
     @media (min-width: 760px) {
       .app { padding: 16px 18px 22px; }
       .office { grid-template-columns: 190px minmax(0, 1fr); gap: 14px; }
