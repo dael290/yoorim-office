@@ -470,6 +470,10 @@
     /* 반응형 */
     @media (max-width: 560px) {
       .hb-sub { display: none; }
+      body.floor-4f .kpi-row { display: none; }
+      body.floor-4f .hero.slim { padding: 10px 12px; }
+      body.floor-4f .hero.slim h2 { font-size: 18px; }
+      body.floor-4f .chat-body { height: 48vh; min-height: 240px; }
       .cmd { font-size: 11.5px; padding: 6px 7px; }
       .cmd-more { display: none; }
       .chip-btn { font-size: 11.5px; padding: 5px 9px; }
@@ -1135,6 +1139,7 @@
 
     function selectFloor(no) {
       SEL_FLOOR = no;
+      document.body.classList.toggle('floor-4f', no === '4F');
       document.querySelectorAll('.rail-item').forEach(c => c.classList.toggle('on', c.dataset.floor === no));
       document.querySelectorAll('.chip-btn').forEach(c => c.classList.toggle('on', c.dataset.floor === no));
       document.querySelectorAll('.floor').forEach(f => f.classList.toggle('hidden', f.dataset.floor !== no));
