@@ -204,6 +204,10 @@
     .dec-top .dot { width: 5px; height: 5px; border-radius: 50%; background: #cf8b3c; }
     .due-badge { margin-left: auto; font-size: 10px; font-weight: 800; color: #a2374f; background: #fdf0f3; border: 1px solid #f2d9e0; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
     .dec-title { font-size: 14.5px; font-weight: 800; line-height: 1.45; margin-top: 6px; letter-spacing: -0.02em; }
+    .dec-item { margin-top: 10px; }
+    .dec-item + .dec-item { border-top: 1px dashed #ead9bf; margin-top: 11px; padding-top: 11px; }
+    .dec-item .dec-title { margin-top: 0; }
+    .dec-item .due-badge { margin-bottom: 4px; display: inline-block; }
     .dec-sub { font-size: 12px; color: var(--muted); line-height: 1.55; margin-top: 3px; }
     .dec-btn { margin-top: 10px; width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 11px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .dec-empty { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--green); }
@@ -825,6 +829,13 @@
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
+    /* 데이터 안의 <strong>/<b>/<br> 만 허용하고 나머지는 이스케이프 */
+    function rich(s) {
+      return esc(s)
+        .replace(/&lt;(\/?)(strong|b)&gt;/g, '<$1$2>')
+        .replace(/&lt;br\s*\/?&gt;/g, '<br>');
+    }
+
     function renderApp() {
       const D = DATA;
       const OFF = D.office || {};
@@ -969,8 +980,8 @@
           <span class="chan-name">${esc(c.name)}</span>
           <span class="badge">${esc(c.badge || '')}</span>
         </div>
-        <div class="chan-body">${esc(c.summary || '')}</div>
-        ${c.highlight ? `<div class="chan-hi">${esc(c.highlight)}</div>` : ''}
+        <div class="chan-body">${rich(c.summary || '')}</div>
+        ${c.highlight ? `<div class="chan-hi">${rich(c.highlight)}</div>` : ''}
         <div class="link-row">
           <button class="mini-btn" onclick="openChannel('${esc(c.id)}')" aria-label="${esc(c.name)} 상세 보기">상세 보기 →</button>
           ${c.link ? `<a class="mini-btn" href="${esc(c.link)}" target="_blank" rel="noopener" style="text-decoration:none">바로 열기 ↗</a>` : ''}
@@ -1032,16 +1043,16 @@
         box.innerHTML = `<div class="card"><div class="card-head"><h3>📝 콘텐츠팀 채널</h3><span class="badge">3개</span></div>
             ${pick(['blog', 'clip', 'threads']).map(channelCard).join('')}</div>
           <div class="card"><div class="card-head"><h3>🧭 이번 주 판단</h3></div>
-            <div class="row-item"><div class="row-top">49호 마감 오늘 20:00</div><div class="row-sub">1탭 발행 + 태그 14개면 살아남 · 넘기면 소재 사망</div></div>
-            <div class="row-item"><div class="row-top">48호 색인 진입 (검색 1위)</div><div class="row-sub">36~48호 신규 13편 전부 색인 · 옛글 21편은 여전히 미색인</div></div>
-            <div class="row-item"><div class="row-top">애드포스트 검수 결과 미확인</div><div class="row-sub">12/10 로그인 풀림 → 오디세이 원격 1탭(12/20 재개)</div></div>
+            <div class="row-item"><div class="row-top">50호 SKT T day — 12/14 09:00 타깃</div><div class="row-sub">원고·이미지 7장·태그 14·팩트 검수 완료 · 예약 발행은 오빠 승인</div></div>
+            <div class="row-item"><div class="row-top">49호 발행 완료 · 색인 27건</div><div class="row-sub">12/13 09:00 RSS 49편 확인 · 49편 중 27건 색인 · 옛글 21편은 미색인</div></div>
+            <div class="row-item"><div class="row-top">애드포스트 — 보류 (UV/PV 부족)</div><div class="row-sub">승인 아님 · 2027년 1월 재신청 안내 · 유입이 붙은 뒤 다시</div></div>
           </div>`;
       } else if (no === '2F') {
         const yt = pick(['youtube'])[0];
         box.innerHTML = `<div class="card"><div class="card-head"><h3>⚡ 1분도파민</h3></div>${yt ? channelCard(yt) : '<div class="row-sub">데이터 없음</div>'}</div>
           <div class="card"><div class="card-head"><h3>🎬 제작 대기열</h3></div>
             <div class="row-item"><div class="row-top">v15 규격 · 첫 프레임 실사 13배</div><div class="row-sub">9초 POV 33,983회 vs 10초 정지카드 14,324회 · 카드 5초 + 확대 컷 1회</div></div>
-            <div class="row-item"><div class="row-top">재개 첫 편: 49호 크리스피크림 실사 POV</div><div class="row-sub">재료 projects/blog/post49/images · 이어 48호 청년일자리 훅 텍스트</div></div>
+            <div class="row-item"><div class="row-top">재개 첫 편: 49호 크리스피크림 실사 POV</div><div class="row-sub">49호 공개로 재료 확보(projects/blog/post49/images) · 12/22 이후 첫 편</div></div>
             <div class="row-item"><div class="row-top">스토리 영상 · 평행세계 1화</div><div class="row-sub">얼굴 일관성 최우선 · 대본→컷→목소리→영상 순서</div></div>
           </div>`;
       } else {
@@ -1071,15 +1082,20 @@
         return `<div class="dec-top"><span class="dot"></span>오늘의 결정</div>
           <div class="dec-empty" style="margin-top:8px"><i></i>지금 승인 기다리는 건 없어</div>`;
       }
-      return appr.slice(0, 2).map(t => {
+      const items = appr.slice(0, 3).map(t => {
         const due = taskDue(t);
-        return `<div class="dec-top"><span class="dot"></span>오늘의 결정
-            ${due ? `<span class="due-badge">${esc(dueLabel(due))}</span>` : ''}
-          </div>
+        const lbl = t.due_label || (due ? dueLabel(due) : '');
+        return `<div class="dec-item">
+          ${lbl ? `<span class="due-badge">${esc(lbl)}</span>` : ''}
           <div class="dec-title">${esc(taskTitle(t))}</div>
           <div class="dec-sub">${esc(t.note || '결정만 내리면 바로 진행돼. 상태 버튼으로 알려줘.')}</div>
-          <button class="dec-btn" onclick="jumpTo('approval')">4F에서 상태 보기 →</button>`;
+        </div>`;
       }).join('');
+      return `<div class="dec-top"><span class="dot"></span>오늘의 결정
+          ${appr.length > 1 ? `<span class="due-badge">승인 ${appr.length}건</span>` : ''}
+        </div>
+        ${items}
+        <button class="dec-btn" onclick="jumpTo('approval')">4F에서 상태 바꾸기 →</button>`;
     }
 
     /* ── 승인·마감 스트립 ── */
@@ -1097,6 +1113,21 @@
       m = s.match(/D-(\d+)/);
       if (m) return 'D-' + m[1];
       return '';
+    }
+    /* ISO 시각 → '오늘 09:00' / '내일 09:00' / 'D-5 09:00' */
+    function relDay(iso) {
+      const d = new Date(iso);
+      if (isNaN(d)) return '';
+      const now = new Date();
+      const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const diff = Math.round((b - a) / 86400000);
+      const p = n => String(n).padStart(2, '0');
+      const hm = p(d.getHours()) + ':' + p(d.getMinutes());
+      if (diff === 0) return '오늘 ' + hm;
+      if (diff === 1) return '내일 ' + hm;
+      if (diff > 1) return 'D-' + diff + ' ' + hm;
+      return 'D+' + (-diff) + ' ' + hm;
     }
     function dueLabel(due) {
       if (!due) return '';
@@ -1119,14 +1150,23 @@
       const tasks = (typeof CO !== 'undefined' && CO.tasks) ? CO.tasks : [];
       const appr = tasks.filter(t => t.status === '오빠 승인 필요');
       const doing = tasks.filter(t => t.status === '진행 중');
-      const sch = (DATA.schedules || []).find(s => /D-day/.test(s.title || ''));
-      const t = sch && (String(sch.date).match(/(\d{1,2}:\d{2})/) || [])[1];
-      const deadline = sch ? ('49호 오늘 ' + (t || '20:00') + ' 마감') : '오늘 마감 없음';
+      /* 마감 라벨은 데이터(D.strip)가 정한다 — deadline_at 이 있으면 오늘/내일/D-N 을 계산 */
+      const sp = DATA.strip || {};
+      let deadline = '';
+      if (sp.deadline_at) {
+        deadline = (sp.deadline_prefix || '') + relDay(sp.deadline_at) + (sp.deadline_suffix || '');
+      } else if (sp.deadline) {
+        deadline = sp.deadline;
+      } else {
+        const sch = (DATA.schedules || []).find(s => /D-day/.test(s.title || ''));
+        const t = sch && (String(sch.date).match(/(\d{1,2}:\d{2})/) || [])[1];
+        deadline = sch ? ('오늘 ' + (t || '20:00') + ' 마감') : '오늘 마감 없음';
+      }
 
       el.innerHTML = `
         <button class="cmd warn" onclick="jumpTo('approval')"><i></i><span>승인 필요 <b>${appr.length}</b>건</span></button>
         <span class="cmd-sep"></span>
-        <button class="cmd due" onclick="jumpTo('deadline')">${esc(deadline)}</button>
+        <button class="cmd due" onclick="jumpTo('deadline')" title="${esc(sp.deadline_note || '')}">${esc(deadline)}</button>
         <span class="cmd-sep"></span>
         <button class="cmd live" onclick="jumpTo('doing')"><i></i><span>진행 중 <b>${doing.length}</b>건</span></button>
         <button class="cmd-more" onclick="jumpTo('approval')">상세 →</button>`;
@@ -1219,8 +1259,8 @@
       document.getElementById('modal-body').innerHTML =
         (c.items || []).map(i => `
           <div class="row-item">
-            <div class="row-top">${esc(i.title)}</div>
-            <div class="row-sub">${esc(i.meta)}</div>
+            <div class="row-top">${rich(i.title)}</div>
+            <div class="row-sub">${rich(i.meta)}</div>
           </div>`).join('') +
         (c.link ? `<a class="ext-link" href="${esc(c.link)}" target="_blank" rel="noopener">채널 바로 열기 ↗</a>` : '');
       document.getElementById('modal-bg').classList.add('open');
