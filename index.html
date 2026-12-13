@@ -1472,12 +1472,16 @@
       if (!cur.text && m.text) cur.text = m.text;
       if (m.seed) cur.seed = true;
     }
+    function tsVal(v) {
+      const t = Date.parse(v || '');
+      return isNaN(t) ? 0 : t;
+    }
     function collabMergeTask(t) {
       if (!t || !t.id) return;
       const cur = CO.tasks.find(x => x.id === t.id);
       if (!cur) { CO.tasks.push({ id: t.id, title: t.title || '', owner: t.owner || '미정', status: t.status || '요청', note: t.note || '', updated: t.updated || '', due_label: t.due_label || '' }); return; }
-      const a = cur.updated || '', b = t.updated || '';
-      if (b && b > a) { cur.status = t.status || cur.status; cur.owner = t.owner || cur.owner; cur.title = t.title || cur.title; cur.note = t.note || cur.note; cur.updated = b; if (t.due_label) cur.due_label = t.due_label; }
+      const a = tsVal(cur.updated), b = tsVal(t.updated);
+      if (b && b > a) { cur.status = t.status || cur.status; cur.owner = t.owner || cur.owner; cur.title = t.title || cur.title; cur.note = t.note || cur.note; cur.updated = t.updated; if (t.due_label) cur.due_label = t.due_label; }
     }
 
     function collabRenderAll() {
