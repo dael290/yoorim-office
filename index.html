@@ -487,7 +487,7 @@
       .hero h2 { font-size: 19px; }
       .cast-chip { font-size: 8.5px; }
       .chat-body { height: 54vh; min-height: 300px; }
-      .kpi-row { gap: 10px; }
+      .kpi-row { display: grid; grid-template-columns: repeat(3, max-content); gap: 5px 16px; }
     }
     @media (max-width: 400px) {
       .task-status { grid-template-columns: repeat(2, 1fr); }
