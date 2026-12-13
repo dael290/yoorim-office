@@ -1669,7 +1669,7 @@
             <span class="task-title">${esc(taskTitle(t))}</span>
           </div>
           <div class="task-meta">
-            ${due ? `<span class="task-due ${overdue ? '' : 'soft'}">⏰ ${esc(dueLabel(due))}</span>` : ''}
+            ${due && t.status !== '완료' ? `<span class="task-due ${overdue ? '' : 'soft'}">⏰ ${esc(dueLabel(due))}</span>` : ''}
           </div>
           ${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ''}
           <div class="task-status" role="group" aria-label="상태 변경: ${esc(t.title)}">
