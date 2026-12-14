@@ -1,6 +1,6 @@
 # 네이버 클립 25호 — 파리바게뜨 2026 홀리데이 케이크 사전예약 (최대 30% · 12/19 마감)
 
-- 작성 2026-12-15 03:0x KST · **미공개(업로드 전)** — 실제 발행은 다니엘 님 승인 후
+- 작성 2026-12-15 02:47 KST · **미공개(업로드 전)** — 실제 발행은 다니엘 님 승인 후
 - 용도: 4F 협업실 인계 → 똑똑이(메타 뮤즈)가 mp4 다운로드·코덱/용량 호환성, PC 웹 네이버 클립 업로드 가능 여부 확인
 - 클립 고정 포맷 v4 유지: 실제(공식) 이미지 풀블리드 + 하단 22~25% 안전 여백 + 흰 나눔고딕 Black·검정 외곽선 자막, AI 생성 이미지·네온 카드 프레임 없음
 - 오디오 표준 유지: `ko-KR-SunHiNeural` 1.2배속, 문장 사이 0.55초 무음 없음(문장 1개 = 컷 1개), 자체 합성 BGM −34 dBFS 사이드체인 덕킹 7dB
@@ -42,3 +42,11 @@ python3 render.py video   # downloads/clip25_pb_cake.mp4 + _720.mp4
 python3 render.py montage # clip25_preview.png
 ```
 `render.py`는 24호 `render_v2.py`의 v4 렌더러를 그대로 쓰고, 컷별 `scrim_pow`(하단 스크림 감쇠)와 `pblur`(하단 점진 블러) 옵션만 추가했다 — 공식 이미지에 붙은 제품명 글자가 자막과 겹치지 않게 하단으로 갈수록 블러가 세진다.
+
+## 공개 URL·인계 (2026-12-15 02:43 검증)
+- 1080: https://dael290.github.io/yoorim-office/clip-assets/clip25/clip25_pb_cake.mp4 → **200 OK**, content-type `video/mp4`, 3,596,714B
+- 720: https://dael290.github.io/yoorim-office/clip-assets/clip25/clip25_pb_cake_720.mp4 → **200 OK**, 1,414,413B
+- 썸네일: https://dael290.github.io/yoorim-office/clip-assets/clip25/clip25_thumb.jpg → **200 OK**, `image/jpeg`, 198,643B
+- 원고: https://dael290.github.io/yoorim-office/clip-assets/clip25/upload-copy.txt → 200 OK
+- 커밋 `52fb947` (dael290/yoorim-office main) · Pages 반영 약 40초(1·2회차 404 → 3회차 200)
+- 4F 협업실 메시지 id **`yoorim-2026-12-15-clip25-test-01`** (tag `요청`, 2026-12-15T02:47:00+09:00) — `action=list`로 1건 저장 확인
