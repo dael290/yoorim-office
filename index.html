@@ -1031,7 +1031,7 @@
 
         box.innerHTML = `
           <div class="card decision" id="decision-card">${decisionMarkup()}</div>
-          <div class="card"><div class="card-head"><h3>🎯 3대 목표</h3><span class="badge">12.13 기준</span></div>${goals}</div>
+          <div class="card"><div class="card-head"><h3>🎯 3대 목표</h3><span class="badge">12.15 인바디 기준</span></div>${goals}</div>
           <div class="card"><div class="card-head"><h3>📅 다가오는 일정</h3><span class="badge">${(D.schedules || []).length}건 중 4</span></div>${near}
             <div class="link-row"><button class="mini-btn" onclick="goTab('schedule')">전체 일정 보기 →</button></div>
           </div>
@@ -1043,17 +1043,17 @@
         box.innerHTML = `<div class="card"><div class="card-head"><h3>📝 콘텐츠팀 채널</h3><span class="badge">3개</span></div>
             ${pick(['blog', 'clip', 'threads']).map(channelCard).join('')}</div>
           <div class="card"><div class="card-head"><h3>🧭 이번 주 판단</h3></div>
-            <div class="row-item"><div class="row-top">50호 SKT T day — 12/14 09:00 예약 발행 완료</div><div class="row-sub">예약 글 목록 1건 검증 · 이미지 7장·표 4·태그 14 · 개별 URL은 09:00 공개 뒤</div></div>
-            <div class="row-item"><div class="row-top">51호 파리바게뜨 — 12/15 원고·검수</div><div class="row-sub">팩트 표 정정 3건 고정 · 12/16 09:00 예약 목표 · 발행은 검수 통과 뒤 최종 확인</div></div>
-            <div class="row-item"><div class="row-top">49호 발행 완료 · 색인 27건</div><div class="row-sub">12/13 09:00 RSS 49편 확인 · 49편 중 27건 색인 · 옛글 21편은 미색인</div></div>
+            <div class="row-item"><div class="row-top">51호 첫 4판 진입 — 6·12·24·29위 (12.7시간)</div><div class="row-sub">제목이 판을 열고, 판의 온도(24h 신규 수)가 순위를 정한다 · 52호는 D-0 새 글에 밀려 1→2위</div></div>
+            <div class="row-item"><div class="row-top">53호 뚜레쥬르 — 12/17 09:00 공개 예정</div><div class="row-sub">제목 '케이크 가격' 수정은 다니엘 직접 확인 대기 · 없으면 현재 제목으로 공개</div></div>
+            <div class="row-item"><div class="row-top">색인 31건 · 공개 53편</div><div class="row-sub">12/16 09:06 실측 · 36~50호·52호·58호 17연속 수집 · 옛글 21편은 미색인 · 7일 조회 185</div></div>
             <div class="row-item"><div class="row-top">애드포스트 — 보류 (UV/PV 부족)</div><div class="row-sub">승인 아님 · 2027년 1월 재신청 안내 · 유입이 붙은 뒤 다시</div></div>
           </div>`;
       } else if (no === '2F') {
         const yt = pick(['youtube'])[0];
         box.innerHTML = `<div class="card"><div class="card-head"><h3>⚡ 1분도파민</h3></div>${yt ? channelCard(yt) : '<div class="row-sub">데이터 없음</div>'}</div>
           <div class="card"><div class="card-head"><h3>🎬 제작 대기열</h3></div>
-            <div class="row-item"><div class="row-top">v15 규격 · 첫 프레임 실사 13배</div><div class="row-sub">9초 POV 33,983회 vs 10초 정지카드 14,324회 · 카드 5초 + 확대 컷 1회</div></div>
-            <div class="row-item"><div class="row-top">재개 첫 편: 49호 크리스피크림 실사 POV</div><div class="row-sub">49호 공개로 재료 확보(projects/blog/post49/images) · 12/22 이후 첫 편</div></div>
+            <div class="row-item"><div class="row-top">v19 규격 · 74초 실물+사람이 5일째 +41.2%</div><div class="row-sub">민하 39,830→56,255 · 5초 카드는 사진·가격·기간 있는 표만(번호 카드는 +163/+73) · 판정은 D+7</div></div>
+            <div class="row-item"><div class="row-top">재개 첫 편: 49호 크리스피크림 실사 POV</div><div class="row-sub">49호 공개로 재료 확보(projects/blog/post49/images) · 12/22 이후 첫 편 · 55호는 번호 카드→표 카드로</div></div>
             <div class="row-item"><div class="row-top">스토리 영상 · 평행세계 1화</div><div class="row-sub">얼굴 일관성 최우선 · 대본→컷→목소리→영상 순서</div></div>
           </div>`;
       } else {
