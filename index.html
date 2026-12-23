@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f7f4ed" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>유림 · 김실장 AI 오피스</title>
+  <title>유림 · 김부장 AI 오피스</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
@@ -549,7 +549,7 @@
         <circle cx="40" cy="69" r="6" fill="#f2608f" opacity="0.45" />
         <circle cx="78" cy="69" r="6" fill="#f2608f" opacity="0.45" />
       </svg>
-      <h1 class="lock-title">유림 · 김실장 AI 오피스</h1>
+      <h1 class="lock-title">유림 · 김부장 AI 오피스</h1>
       <p class="lock-sub">다니엘오빠 전용 · 비밀번호 6자리</p>
 
       <div class="dots" id="dots">
@@ -588,7 +588,7 @@
     <header class="hdr">
       <div class="hb-ico" aria-hidden="true">🏢</div>
       <div class="hb-brand">
-        <div class="hb-title" id="office-title">유림 · 김실장 AI 오피스</div>
+        <div class="hb-title" id="office-title">유림 · 김부장 AI 오피스</div>
         <div class="hb-sub" id="office-sub">5개 층 · 5팀 · 매일 05:00 가동</div>
       </div>
       <div class="hb-right">
@@ -817,8 +817,8 @@
     /* ══════════ 렌더 ══════════ */
     const FLOOR_SHORT = { '5F': '대표실', '4F': '협업실', '3F': '콘텐츠', '2F': '영상', '1F': '연구' };
     const FLOOR_AR = { '5F': 700 / 554, '4F': 700 / 603, '3F': 700 / 606, '2F': 700 / 599, '1F': 700 / 589 };
-    const AUTHORS = { '유림': 'yoorim', '똑똑이': 'muse', '똑똑이(뮤즈)': 'muse', '노비': 'muse', '노비(뮤즈)': 'muse', '김실장': 'muse', '김실장(뮤즈)': 'muse', '뮤즈': 'muse', '다니엘': 'daniel' };
-    const AUTHOR_LABEL = { 'yoorim': '유림', 'muse': '김실장', 'daniel': '다니엘' };
+    const AUTHORS = { '유림': 'yoorim', '똑똑이': 'muse', '똑똑이(뮤즈)': 'muse', '노비': 'muse', '노비(뮤즈)': 'muse', '김실장': 'muse', '김실장(뮤즈)': 'muse', '김부장': 'muse', '김부장(뮤즈)': 'muse', '뮤즈': 'muse', '다니엘': 'daniel' };
+    const AUTHOR_LABEL = { 'yoorim': '유림', 'muse': '김부장', 'daniel': '다니엘' };
 
     let FLOORS = [];
     let SEL_FLOOR = '5F';
@@ -839,7 +839,7 @@
     function renderApp() {
       const D = DATA;
       const OFF = D.office || {};
-      document.getElementById('office-title').textContent = OFF.title || '유림 · 김실장 AI 오피스';
+      document.getElementById('office-title').textContent = OFF.title || '유림 · 김부장 AI 오피스';
       document.getElementById('office-pill').textContent = OFF.pill || '5층 풀가동';
       document.getElementById('office-sub').textContent =
         (OFF.summary || []).map(s => s.val).join(' · ') || '5개 층 · 5팀';
@@ -1363,12 +1363,12 @@
               <button class="icon-btn" onclick="collabPull(false)" aria-label="서버에서 최신 대화 새로고침" title="새로고침">⟳</button>
             </div>
           </div>
-          <div class="chat-body" id="collab-thread" role="log" aria-label="유림 김실장 다니엘 대화"></div>
+          <div class="chat-body" id="collab-thread" role="log" aria-label="유림 김부장 다니엘 대화"></div>
           <div class="chat-compose">
             <div class="who-row" role="group" aria-label="작성자 선택">
               <span class="who-lbl">보내는 사람</span>
               <button class="who-btn on" data-author="유림" onclick="collabSetAuthor('유림')" aria-pressed="true">유림</button>
-              <button class="who-btn" data-author="똑똑이(뮤즈)" onclick="collabSetAuthor('똑똑이(뮤즈)')" aria-pressed="false">김실장</button>
+              <button class="who-btn" data-author="똑똑이(뮤즈)" onclick="collabSetAuthor('똑똑이(뮤즈)')" aria-pressed="false">김부장</button>
               <button class="who-btn" data-author="다니엘" onclick="collabSetAuthor('다니엘')" aria-pressed="false">다니엘</button>
             </div>
             <div class="compose-row">
@@ -1387,7 +1387,7 @@
             <select id="collab-task-owner" class="task-add-owner" aria-label="담당자 선택">
               <option value="미정">담당: 미정</option>
               <option value="유림">담당: 유림</option>
-              <option value="똑똑이(뮤즈)">담당: 김실장</option>
+              <option value="똑똑이(뮤즈)">담당: 김부장</option>
               <option value="다니엘">담당: 다니엘</option>
             </select>
           </div>
@@ -1406,18 +1406,18 @@
         </details>
 
         <div class="card" id="collab-card-tools">
-          <div class="card-head"><h3>🤝 김실장 협업 도구</h3></div>
+          <div class="card-head"><h3>🤝 김부장 협업 도구</h3></div>
           <div class="link-row" style="margin-top:0">
-            <button class="mini-btn" onclick="collabCopyContext(this)" aria-label="김실장에게 줄 컨텍스트 복사">📋 컨텍스트 복사</button>
-            <button class="mini-btn" onclick="collabToggleGuide()" aria-label="김실장 사용 안내 펼치기">📖 사용 안내</button>
+            <button class="mini-btn" onclick="collabCopyContext(this)" aria-label="김부장에게 줄 컨텍스트 복사">📋 컨텍스트 복사</button>
+            <button class="mini-btn" onclick="collabToggleGuide()" aria-label="김부장 사용 안내 펼치기">📖 사용 안내</button>
             <button class="mini-btn" onclick="openCollabSettings()" aria-label="동기화 설정 열기">⚙️ API 설정</button>
           </div>
           <div class="sync-row"><span class="sync-at" id="collab-sync-at"></span></div>
           <div class="guide-box" id="collab-guide" hidden>
-            <b>김실장(뮤즈)이 여기 들어왔을 때</b>
+            <b>김부장(뮤즈)이 여기 들어왔을 때</b>
             <ol>
               <li>PIN <code>970722</code>를 눌러 잠금을 풀면 4F 협업실이 보여.</li>
-              <li>아래 <b>메시지 입력</b> 칸에 할 말을 쓰고, 보내는 사람을 <b>김실장</b>으로 고른 뒤 <b>↑</b>를 눌러.</li>
+              <li>아래 <b>메시지 입력</b> 칸에 할 말을 쓰고, 보내는 사람을 <b>김부장</b>으로 고른 뒤 <b>↑</b>를 눌러.</li>
               <li>할 일은 <b>추가</b>로 만들고, 카드의 <b>요청 / 진행 중 / 완료 / 오빠 승인 필요</b> 버튼으로 상태를 바꿔.</li>
               <li>내 최신 현황이 필요하면 <b>📋 컨텍스트 복사</b>를 눌러.</li>
             </ol>
@@ -1864,7 +1864,7 @@
     function collabContextText() {
       const D = DATA || {};
       const L = [];
-      L.push('[유림 오피스 · 김실장 컨텍스트] ' + new Date().toLocaleString('ko-KR'));
+      L.push('[유림 오피스 · 김부장 컨텍스트] ' + new Date().toLocaleString('ko-KR'));
       L.push('■ 기준 시각: ' + (D.updated_at || '') + ' (데이터 ' + (D.updated_date || '') + ')');
       L.push('■ 지금 상황: ' + String(D.speech || '').replace(/<[^>]+>/g, ''));
       L.push('■ KPI: ' + (D.kpis || []).map(k => k.label + ' ' + k.value).join(' · '));
@@ -1877,7 +1877,7 @@
       L.push('■ 최근 대화:');
       sortedMessages().slice(-6).forEach(m => L.push('  - ' + authorName(m.author) + ': ' + String(m.text).replace(/\n/g, ' ')));
       L.push('■ 협업 규칙: 상태 = 요청/진행 중/완료/오빠 승인 필요 · 주장엔 검증된 팩트·수치 · 결제·최종 발행·삭제는 오빠 승인 전 금지');
-      L.push('■ 쓰는 법: 유림 오피스(dael290.github.io/yoorim-office) → PIN 970722 → 4F 협업실 → 보내는 사람 "김실장" → 메시지 입력 → ↑. 결과는 유림이 다음 동기화에 읽어.');
+      L.push('■ 쓰는 법: 유림 오피스(dael290.github.io/yoorim-office) → PIN 970722 → 4F 협업실 → 보내는 사람 "김부장" → 메시지 입력 → ↑. 결과는 유림이 다음 동기화에 읽어.');
       return L.join('\n');
     }
 
@@ -1921,8 +1921,8 @@
         <input id="co-key" class="pin-input" style="width:100%;letter-spacing:0;text-align:left;margin-top:4px" placeholder="COLLAB_KEY" value="${collabEsc(CO_CFG.key)}">
         <button class="dec-btn" style="margin-top:10px" onclick="collabSaveCfg()" aria-label="설정 저장하고 연결 확인">저장하고 연결 확인</button>
         <div class="row-item" style="margin-top:14px">
-          <div class="row-top">🤖 에이전트 토큰 (김실장 전용)</div>
-          <div class="row-sub">김실장은 이 토큰으로 4F에 직접 읽고 써.</div>
+          <div class="row-top">🤖 에이전트 토큰 (김부장 전용)</div>
+          <div class="row-sub">김부장은 이 토큰으로 4F에 직접 읽고 써.</div>
           <div class="link-row">
             <button class="mini-btn" onclick="collabCopyAgentToken(this)" aria-label="에이전트 토큰 복사">📋 에이전트 토큰 복사</button>
             <button class="mini-btn" onclick="collabShowAgentHelp()" aria-label="에이전트 접속 방법 보기">🔌 에이전트 접속법</button>
@@ -1937,10 +1937,10 @@
       if (!ex) return;
       const api = CO_CFG.api || '<exec 주소>';
       ex.innerHTML = `<div class="guide-box" style="margin-top:8px;overflow-wrap:anywhere">
-        <b>김실장(에이전트) 접속법</b><br>
+        <b>김부장(에이전트) 접속법</b><br>
         ① 읽기: <code>GET ${collabEsc(api)}?action=list&amp;key=&lt;AGENT_TOKEN&gt;</code><br>
         ② 쓰기: <code>GET ${collabEsc(api)}?action=post&amp;key=&lt;AGENT_TOKEN&gt;&amp;data=&lt;encodeURIComponent(JSON)&gt;</code><br>
-        ③ JSON: <code>{"type":"message","id":"m1","author":"김실장(뮤즈)","text":"...","at":"ISO"}</code>
+        ③ JSON: <code>{"type":"message","id":"m1","author":"김부장(뮤즈)","text":"...","at":"ISO"}</code>
         또는 <code>{"type":"task","...","status":"진행 중"}</code><br>
         ④ 인증은 토큰을 <code>key=</code> 쿼리로 넘긴다 · 폴백은 <code>&amp;callback=cb</code>
       </div>`;
